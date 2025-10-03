@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Vida Saludable</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      color: #033d1c;
+    }
+
+    h1 {
+      color: #02735e;
+      margin-bottom: 20px;
+    }
+
+    form {
+      background: #e6fff5;
+      border: 2px solid #02735e;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      color: #024d3d;
+    }
+
+    input, textarea {
+      width: 90%;
+      padding: 10px;
+      border: 1px solid #02735e;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      font-size: 1em;
+    }
+
+    button {
+      background: #02735e;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #039f8c;
+    }
+
+    #registros {
+      margin-top: 30px;
+      text-align: left;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .registro {
+      background: #f0fff9;
+      border-left: 5px solid #02735e;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌿 Registro de Vida Saludable</h1>
+
+  <form id="formulario">
+    <label for="suenos">Horas de sueño:</label>
+    <input type="number" id="suenos" min="0" max="24" required>
+
+    <label for="alimentos">Alimentos consumidos:</label>
+    <textarea id="alimentos" rows="3" placeholder="Ej: Ensalada, pollo, frutas..." required></textarea>
+
+    <label for="calorias">Calorías aproximadas:</label>
+    <input type="number" id="calorias" min="0" required>
+
+    <label for="ejercicio">Ejercicio realizado:</label>
+    <textarea id="ejercicio" rows="3" placeholder="Ej: 30 min caminata, yoga..." required></textarea>
+
+    <button type="button" onclick="guardarRegistro()">Guardar Registro</button>
+  </form>
+
+  <div id="registros">
+    <h2>📋 Tus Registros</h2>
+  </div>
+
+  <script>
+    function guardarRegistro() {
+      let suenos = document.getElementById("suenos").value;
+      let alimentos = document.getElementById("alimentos").value;
+      let calorias = document.getElementById("calorias").value;
+      let ejercicio = document.getElementById("ejercicio").value;
+
+      if(suenos && alimentos && calorias && ejercicio){
+        let contenedor = document.getElementById("registros");
+
+        let nuevoRegistro = document.createElement("div");
+        nuevoRegistro.classList.add("registro");
+        nuevoRegistro.innerHTML = `
+          <p><strong>Horas de sueño:</strong> ${suenos}</p>
+          <p><strong>Alimentos:</strong> ${alimentos}</p>
+          <p><strong>Calorías:</strong> ${calorias}</p>
+          <p><strong>Ejercicio:</strong> ${ejercicio}</p>
+        `;
+
+        contenedor.appendChild(nuevoRegistro);
+
+        // Limpia el formulario
+        document.getElementById("formulario").reset();
+      } else {
+        alert("Por favor completa todos los campos.");
+      }
+    }
+  </script>
+</body>
+</html>
